@@ -196,7 +196,6 @@ const UNITS = [
 const questionBankEl = document.getElementById("questionBank");
 const searchInputEl = document.getElementById("searchInput");
 const clearSearchBtnEl = document.getElementById("clearSearchBtn");
-const resultsStatusEl = document.getElementById("resultsStatus");
 const emptyStateEl = document.getElementById("emptyState");
 const resetEmptyBtnEl = document.getElementById("resetEmptyBtn");
 
@@ -231,7 +230,6 @@ function renderQuestionBank() {
 
     questionBankEl.innerHTML = "";
     let totalMatched = 0;
-    let visibleUnits = 0;
 
     UNITS.forEach((unit) => {
         const filteredQuestions = unit.questions.filter((q) =>
@@ -242,7 +240,6 @@ function renderQuestionBank() {
             return;
         }
 
-        visibleUnits += 1;
         totalMatched += filteredQuestions.length;
 
         const section = document.createElement("section");
@@ -313,18 +310,6 @@ function renderQuestionBank() {
     });
 
     emptyStateEl.hidden = totalMatched > 0;
-
-    if (isSearching) {
-        resultsStatusEl.textContent =
-            "Showing " +
-            totalMatched +
-            (totalMatched === 1 ? " question" : " questions") +
-            " across " +
-            visibleUnits +
-            (visibleUnits === 1 ? " unit" : " units");
-    } else {
-        resultsStatusEl.textContent = "Showing all 27 assignments across 5 units";
-    }
 }
 
 searchInputEl.addEventListener("input", renderQuestionBank);
