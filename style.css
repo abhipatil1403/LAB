@@ -32,15 +32,15 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1520px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
 main.container {
     flex: 1;
-    padding-top: 22px;
-    padding-bottom: 44px;
+    padding-top: 20px;
+    padding-bottom: 36px;
 }
 
 .controls {
@@ -139,26 +139,26 @@ main.container {
 }
 
 .unit-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
 }
 
 .question-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 12px 18px;
+    gap: 14px;
+    padding: 12px 14px;
     background-color: var(--card-bg);
-    border-bottom: 1px solid var(--border);
-}
-
-.question-card:last-child {
-    border-bottom: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
 
 .question-card:hover {
     background-color: #f8fafc;
+    border-color: var(--border-strong);
 }
 
 .card-main {
@@ -245,16 +245,31 @@ main.container {
     color: var(--text-muted);
 }
 
+@media (max-width: 960px) {
+    .unit-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 680px) {
+    .container {
+        padding: 0 14px;
+    }
+
     .unit-header {
         padding: 12px 14px;
+    }
+
+    .unit-list {
+        padding: 12px;
+        gap: 10px;
     }
 
     .question-card {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
-        padding: 12px 14px;
+        padding: 12px;
     }
 
     .card-main {
