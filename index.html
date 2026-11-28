@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAA Lab Question Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>DAA LAB QUESTION BANK</h1>
+            <p class="subtitle">Design and Analysis of Algorithms</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls" aria-label="Search and navigation">
+            <div class="search-row">
+                <div class="search-box">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by question number (e.g. 17) or keyword (e.g. Knapsack, Quick Sort)..."
+                        aria-label="Search questions by number or keyword"
+                    >
+                    <button type="button" id="clearSearchBtn" class="clear-btn" hidden>Clear</button>
+                </div>
+                <div class="view-actions">
+                    <button type="button" id="expandAllBtn" class="secondary-btn">Expand All</button>
+                    <button type="button" id="collapseAllBtn" class="secondary-btn">Collapse All</button>
+                </div>
+            </div>
+
+            <nav class="unit-nav" aria-label="Jump to unit">
+                <a href="#unit-1" class="unit-pill" data-unit="1">Unit 1 (4)</a>
+                <a href="#unit-2" class="unit-pill" data-unit="2">Unit 2 (7)</a>
+                <a href="#unit-3" class="unit-pill" data-unit="3">Unit 3 (7)</a>
+                <a href="#unit-4" class="unit-pill" data-unit="4">Unit 4 (6)</a>
+                <a href="#unit-5" class="unit-pill" data-unit="5">Unit 5 (3)</a>
+            </nav>
+
+            <p id="resultsStatus" class="results-status">Showing all 27 assignments across 5 units</p>
+        </section>
+
+        <div id="questionBank" class="question-bank"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+            <p>No assignments matched your search.</p>
+            <button type="button" id="resetEmptyBtn" class="secondary-btn">Show All 27 Questions</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>DAA Lab Exam Preparation &mdash; 27 Official Practical Assignments (C Solutions in .docx)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
