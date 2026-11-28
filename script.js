@@ -2,7 +2,6 @@ const UNITS = [
     {
         id: 1,
         name: "Unit 1 — Introduction to Time and Space Complexity",
-        shortName: "Unit 1: Time & Space Complexity",
         questions: [
             {
                 number: 1,
@@ -33,7 +32,6 @@ const UNITS = [
     {
         id: 2,
         name: "Unit 2 — Divide and Conquer",
-        shortName: "Unit 2: Divide and Conquer",
         questions: [
             {
                 number: 5,
@@ -82,7 +80,6 @@ const UNITS = [
     {
         id: 3,
         name: "Unit 3 — Dynamic Programming",
-        shortName: "Unit 3: Dynamic Programming",
         questions: [
             {
                 number: 12,
@@ -131,7 +128,6 @@ const UNITS = [
     {
         id: 4,
         name: "Unit 4 — Greedy Strategy",
-        shortName: "Unit 4: Greedy Strategy",
         questions: [
             {
                 number: 17,
@@ -174,7 +170,6 @@ const UNITS = [
     {
         id: 5,
         name: "Unit 5 — Backtracking",
-        shortName: "Unit 5: Backtracking",
         questions: [
             {
                 number: 22,
@@ -198,13 +193,9 @@ const UNITS = [
     }
 ];
 
-const collapsedUnits = new Set();
-
 const questionBankEl = document.getElementById("questionBank");
 const searchInputEl = document.getElementById("searchInput");
 const clearSearchBtnEl = document.getElementById("clearSearchBtn");
-const expandAllBtnEl = document.getElementById("expandAllBtn");
-const collapseAllBtnEl = document.getElementById("collapseAllBtn");
 const resultsStatusEl = document.getElementById("resultsStatus");
 const emptyStateEl = document.getElementById("emptyState");
 const resetEmptyBtnEl = document.getElementById("resetEmptyBtn");
@@ -258,24 +249,11 @@ function renderQuestionBank() {
         section.className = "unit-section";
         section.id = "unit-" + unit.id;
 
-        const isCollapsed = !isSearching && collapsedUnits.has(unit.id);
-        if (isCollapsed) {
-            section.classList.add("collapsed");
-        }
+        const header = document.createElement("div");
+        header.className = "unit-header";
 
-        const headerBtn = document.createElement("button");
-        headerBtn.type = "button";
-        headerBtn.className = "unit-header";
-        headerBtn.setAttribute("aria-expanded", String(!isCollapsed));
-
-        const titleGroup = document.createElement("div");
-        titleGroup.className = "unit-title-group";
         const heading = document.createElement("h2");
         heading.textContent = unit.name;
-        titleGroup.appendChild(heading);
-
-        const meta = document.createElement("div");
-        meta.className = "unit-meta";
 
         const countBadge = document.createElement("span");
         countBadge.className = "unit-count";
@@ -284,58 +262,39 @@ function renderQuestionBank() {
                 ? "1 question"
                 : filteredQuestions.length + " questions";
 
-        const toggleLabel = document.createElement("span");
-        toggleLabel.className = "toggle-label";
-        toggleLabel.textContent = isCollapsed ? "Expand" : "Collapse";
+        header.appendChild(heading);
+        header.appendChild(countBadge);
 
-        meta.appendChild(countBadge);
-        meta.appendChild(toggleLabel);
-
-        headerBtn.appendChild(titleGroup);
-        headerBtn.appendChild(meta);
-
-        headerBtn.addEventListener("click", () => {
-            if (collapsedUnits.has(unit.id)) {
-                collapsedUnits.delete(unit.id);
-            } else {
-                collapsedUnits.add(unit.id);
-            }
-            renderQuestionBank();
-        });
-
-        const cardsGrid = document.createElement("div");
-        cardsGrid.className = "unit-cards";
+        const list = document.createElement("div");
+        list.className = "unit-list";
 
         filteredQuestions.forEach((question) => {
             const card = document.createElement("article");
             card.className = "question-card";
 
-            const cardTop = document.createElement("div");
-            cardTop.className = "card-top";
-
-            const badges = document.createElement("div");
-            badges.className = "card-badges";
+            const cardMain = document.createElement("div");
+            cardMain.className = "card-main";
 
             const numberBadge = document.createElement("span");
             numberBadge.className = "question-number";
-            numberBadge.textContent = "Question " + question.number;
+            numberBadge.textContent = "Q" + question.number;
 
-            const unitBadge = document.createElement("span");
-            unitBadge.className = "unit-badge";
-            unitBadge.textContent = unit.name;
-
-            badges.appendChild(numberBadge);
-            badges.appendChild(unitBadge);
+            const content = document.createElement("div");
+            content.className = "card-content";
 
             const statementEl = document.createElement("p");
             statementEl.className = "question-text";
             statementEl.textContent = question.statement;
 
-            cardTop.appendChild(badges);
-            cardTop.appendChild(statementEl);
+            const unitBadge = document.createElement("span");
+            unitBadge.className = "unit-badge";
+            unitBadge.textContent = unit.name;
 
-            const cardActions = document.createElement("div");
-            cardActions.className = "card-actions";
+            content.appendChild(statementEl);
+            content.appendChild(unitBadge);
+
+            cardMain.appendChild(numberBadge);
+            cardMain.appendChild(content);
 
             const downloadLink = document.createElement("a");
             downloadLink.className = "download-btn";
@@ -343,15 +302,13 @@ function renderQuestionBank() {
             downloadLink.setAttribute("download", question.filename);
             downloadLink.textContent = "Download Solution (.docx)";
 
-            cardActions.appendChild(downloadLink);
-
-            card.appendChild(cardTop);
-            card.appendChild(cardActions);
-            cardsGrid.appendChild(card);
+            card.appendChild(cardMain);
+            card.appendChild(downloadLink);
+            list.appendChild(card);
         });
 
-        section.appendChild(headerBtn);
-        section.appendChild(cardsGrid);
+        section.appendChild(header);
+        section.appendChild(list);
         questionBankEl.appendChild(section);
     });
 
@@ -382,24 +339,6 @@ resetEmptyBtnEl.addEventListener("click", () => {
     searchInputEl.value = "";
     renderQuestionBank();
     searchInputEl.focus();
-});
-
-expandAllBtnEl.addEventListener("click", () => {
-    collapsedUnits.clear();
-    renderQuestionBank();
-});
-
-collapseAllBtnEl.addEventListener("click", () => {
-    UNITS.forEach((unit) => collapsedUnits.add(unit.id));
-    renderQuestionBank();
-});
-
-document.querySelectorAll(".unit-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-        const unitId = Number(pill.getAttribute("data-unit"));
-        collapsedUnits.delete(unitId);
-        renderQuestionBank();
-    });
 });
 
 renderQuestionBank();

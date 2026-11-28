@@ -15,8 +15,8 @@
     --accent: #1d4ed8;
     --accent-hover: #1e40af;
     --accent-soft: #eff6ff;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-hover: 0 2px 8px rgba(15, 23, 42, 0.08);
     --radius: 10px;
 }
 
@@ -24,7 +24,7 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.5;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -32,7 +32,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1080px;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -40,11 +40,11 @@ body {
 .site-header {
     background-color: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 32px 0 26px;
+    padding: 28px 0 22px;
 }
 
 .site-header h1 {
-    font-size: 1.85rem;
+    font-size: 1.8rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--text);
@@ -52,34 +52,33 @@ body {
 
 .subtitle {
     margin-top: 4px;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: var(--text-muted);
     font-weight: 500;
 }
 
 main.container {
     flex: 1;
-    padding-top: 24px;
-    padding-bottom: 48px;
+    padding-top: 22px;
+    padding-bottom: 44px;
 }
 
 .controls {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 28px;
+    padding: 16px;
+    margin-bottom: 24px;
 }
 
 .search-row {
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
     align-items: center;
 }
 
 .search-box {
-    flex: 1 1 320px;
+    flex: 1;
     display: flex;
     gap: 8px;
     align-items: center;
@@ -88,7 +87,7 @@ main.container {
 .search-box input {
     width: 100%;
     padding: 10px 14px;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     border: 1px solid var(--border-strong);
     border-radius: 8px;
     background-color: #ffffff;
@@ -99,12 +98,6 @@ main.container {
 .search-box input:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-}
-
-.view-actions {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
 }
 
 .secondary-btn,
@@ -128,13 +121,13 @@ main.container {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .unit-pill {
     display: inline-block;
-    padding: 6px 12px;
-    font-size: 0.86rem;
+    padding: 5px 12px;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--accent);
     background-color: var(--accent-soft);
@@ -148,15 +141,15 @@ main.container {
 }
 
 .results-status {
-    margin-top: 12px;
-    font-size: 0.88rem;
+    margin-top: 10px;
+    font-size: 0.86rem;
     color: var(--text-muted);
 }
 
 .question-bank {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 22px;
 }
 
 .unit-section {
@@ -168,137 +161,109 @@ main.container {
 }
 
 .unit-header {
-    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 16px 20px;
+    gap: 14px;
+    padding: 13px 18px;
     background-color: var(--surface);
-    border: none;
     border-bottom: 1px solid var(--border);
-    text-align: left;
-    cursor: pointer;
-    color: var(--text);
 }
 
-.unit-section.collapsed .unit-header {
-    border-bottom: none;
-}
-
-.unit-title-group h2 {
-    font-size: 1.15rem;
+.unit-header h2 {
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--text);
 }
 
-.unit-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
 .unit-count {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-muted);
     background-color: #ffffff;
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 3px 10px;
+    padding: 2px 10px;
+    white-space: nowrap;
 }
 
-.toggle-label {
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--accent);
-}
-
-.unit-cards {
-    padding: 18px 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-}
-
-.unit-section.collapsed .unit-cards {
-    display: none;
+.unit-list {
+    display: flex;
+    flex-direction: column;
 }
 
 .question-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    box-shadow: var(--shadow);
-}
-
-.question-card:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-hover);
-}
-
-.card-top {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.card-badges {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 16px;
+    padding: 12px 18px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.question-card:last-child {
+    border-bottom: none;
+}
+
+.question-card:hover {
+    background-color: #f8fafc;
+}
+
+.card-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
 }
 
 .question-number {
     display: inline-block;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: var(--accent);
     background-color: var(--accent-soft);
+    border: 1px solid #dbeafe;
     padding: 3px 10px;
     border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
-.unit-badge {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-muted);
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
 }
 
 .question-text {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     color: var(--text);
     font-weight: 500;
-    line-height: 1.55;
 }
 
-.card-actions {
-    padding-top: 6px;
-    border-top: 1px solid #f1f5f9;
+.unit-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
 }
 
 .download-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    padding: 10px 14px;
-    font-size: 0.9rem;
+    padding: 8px 14px;
+    font-size: 0.85rem;
     font-weight: 600;
     color: #ffffff;
     background-color: var(--accent);
     border: 1px solid var(--accent);
     border-radius: 7px;
     text-decoration: none;
-    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .download-btn:hover {
@@ -308,52 +273,52 @@ main.container {
 
 .empty-state {
     text-align: center;
-    padding: 40px 20px;
+    padding: 36px 20px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background-color: var(--surface);
 }
 
 .empty-state p {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: 0.98rem;
 }
 
 .site-footer {
     border-top: 1px solid var(--border);
     background-color: var(--surface);
-    padding: 18px 0;
+    padding: 16px 0;
     text-align: center;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--text-muted);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
     .site-header {
-        padding: 24px 0 20px;
+        padding: 22px 0 18px;
     }
 
     .site-header h1 {
-        font-size: 1.45rem;
+        font-size: 1.4rem;
     }
 
     .unit-header {
+        padding: 12px 14px;
+    }
+
+    .question-card {
         flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+
+    .card-main {
         align-items: flex-start;
-        gap: 8px;
     }
 
-    .unit-cards {
-        grid-template-columns: 1fr;
-        padding: 14px;
-    }
-
-    .view-actions {
+    .download-btn {
         width: 100%;
-    }
-
-    .view-actions .secondary-btn {
-        flex: 1;
     }
 }
