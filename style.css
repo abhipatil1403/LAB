@@ -236,15 +236,6 @@ main.container {
     font-size: 0.98rem;
 }
 
-.site-footer {
-    border-top: 1px solid var(--border);
-    background-color: var(--surface);
-    padding: 16px 0;
-    text-align: center;
-    font-size: 0.86rem;
-    color: var(--text-muted);
-}
-
 @media (max-width: 960px) {
     .unit-list {
         grid-template-columns: 1fr;
