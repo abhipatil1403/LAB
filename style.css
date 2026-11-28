@@ -37,26 +37,6 @@ body {
     padding: 0 20px;
 }
 
-.site-header {
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 28px 0 22px;
-}
-
-.site-header h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text);
-}
-
-.subtitle {
-    margin-top: 4px;
-    font-size: 1.02rem;
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
 main.container {
     flex: 1;
     padding-top: 22px;
@@ -266,14 +246,6 @@ main.container {
 }
 
 @media (max-width: 680px) {
-    .site-header {
-        padding: 22px 0 18px;
-    }
-
-    .site-header h1 {
-        font-size: 1.4rem;
-    }
-
     .unit-header {
         padding: 12px 14px;
     }
